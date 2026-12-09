@@ -54,18 +54,20 @@ h1{font:800 clamp(34px,9vw,46px)/1.05 "Playfair Display",Georgia,serif;margin:22
 .shop .t{display:block;font-size:14px;color:var(--soft)}
 .shop .go{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--gold2);white-space:nowrap}
 .shop.star{background:linear-gradient(135deg,#e7c66f,#c79a3e);border-color:transparent;color:#17120a}
+.shop .u{display:block;font-size:12px;margin-top:3px;color:var(--gold2);opacity:.9;overflow-wrap:break-word}
+.shop.star .u{color:#4a3510}
 .shop.star .t{color:#3d2f12}.shop.star .go{color:#17120a}
 </style>
 <nav class="shops" aria-label="Our shops">
   <a class="shop star" href="https://www.etsy.com/shop/OpenWorldDesignsArt">
     <span class="mk" style="background:#f1641e">E</span>
-    <span><b>Etsy Shop</b><span class="t">Cozy sweatshirts and gift-ready designs</span></span><span class="go">Shop now →</span></a>
+    <span><b>Etsy Shop</b><span class="t">Cozy sweatshirts, crochet &amp; gift-ready designs</span><span class="u">etsy.com/shop/<wbr>OpenWorldDesignsArt</span></span><span class="go">Shop now →</span></a>
   <a class="shop" href="https://openworldlegend.threadless.com">
     <span class="mk" style="background:#2a2530;border:1px solid var(--line)">T</span>
-    <span><b>Threadless Shop</b><span class="t">Retro 90s cartoon collection</span></span><span class="go">Shop now →</span></a>
+    <span><b>Threadless Shop</b><span class="t">Retro 90s cartoon collection</span><span class="u">openworldlegend<wbr>.threadless.com</span></span><span class="go">Shop now →</span></a>
   <a class="shop" href="https://www.teepublic.com/user/openworldlegend">
     <span class="mk" style="background:#1f5fc4">TP</span>
-    <span><b>TeePublic Shop</b><span class="t">Minimalist line art and cute cartoons</span></span><span class="go">Shop now →</span></a>
+    <span><b>TeePublic Shop</b><span class="t">Minimalist line art and cute cartoons</span><span class="u">teepublic.com/user/<wbr>openworldlegend</span></span><span class="go">Shop now →</span></a>
 </nav>
 
 <style>
@@ -108,23 +110,26 @@ footer span{color:var(--gold)}
 </div>
 <script>
 {
-const T="https://openworldlegend.threadless.com/designs/",P="https://www.teepublic.com/t-shirt/",E="https://www.etsy.com/shop/OpenWorldDesignsArt";
+const T="https://openworldlegend.threadless.com/designs/",P="https://www.teepublic.com/t-shirt/";
 const items=[
- ["val","Galentine's Club Sweatshirt","Etsy",E],
+ ["cro1","One More Row Crochet Sweatshirt","Etsy","https://www.etsy.com/listing/4635718559/one-more-row-crochet-sweatshirt-funny"],
+ ["cro2","Chief Yarn Inspector Sweatshirt","Etsy","https://www.etsy.com/listing/4635721131/chief-yarn-inspector-sweatshirt-funny"],
+ ["cro3","I Speak Fluent Crochet Sweatshirt","Etsy","https://www.etsy.com/listing/4635725852/i-speak-fluent-crochet-sweatshirt"],
+ ["val","Galentine's Club Sweatshirt","Etsy","https://www.etsy.com/listing/4630627589/galentines-club-sweatshirt-galentines"],
  ["tv","Saturday Morning Club","Threadless",T+"saturday-morning-club-retro-90s-cartoon-tv"],
  ["cat","One More Chapter","TeePublic",P+"103006529-one-more-chapter-sleeping-cat-on-books-line-art"],
- ["xoxo","XOXO Valentine Sweatshirt","Etsy",E],
+ ["xoxo","XOXO Valentine Sweatshirt","Etsy","https://www.etsy.com/listing/4630638586/xoxo-valentines-day-sweatshirt-retro"],
  ["happy","Choose Happy Every Day","Threadless",T+"choose-happy-every-day-retro-cartoon-sun"],
  ["snail","Slow Is a Speed Too","TeePublic",P+"103006522-slow-is-a-speed-too-snail-minimalist-line-art"],
- ["purr","Purrfect Valentine","Etsy",E],
+ ["purr","Purrfect Valentine","Etsy","https://www.etsy.com/listing/4630671537/purrfect-valentine-sweatshirt-cute"],
  ["hope","Stay Hopeful","Threadless",T+"better-days-ahead-stay-hopeful-retro-cartoon-cloud"],
  ["salty","Saltwater Heals","TeePublic",P+"103006531-saltwater-heals-sea-you-soon-minimalist-ocean-line"],
  ["holiday","Home for the Holidays","Threadless",T+"home-for-the-holidays-retro-cartoon-cocoa-mug"],
- ["catmom","My Cat Is My Valentine","Etsy",E],
+ ["catmom","My Cat Is My Valentine","Etsy","https://www.etsy.com/listing/4630627115/my-cat-is-my-valentine-sweatshirt-cat"],
  ["love","You Make My Heart Happy","Threadless",T+"you-make-my-heart-happy-retro-cartoon-hearts"]
 ];
 const rail=document.getElementById('rail');
-rail.innerHTML=items.map(([i,n,s,u])=>`<a class="card" href="${u}"><img src="${i}.jpg" alt="${n}" loading="lazy" width="480" height="480"><div class="c"><b>${n}</b><div class="row"><span>View design</span><span class="pill">${s}</span></div></div></a>`).join('');
+rail.innerHTML=items.map(([i,n,s,u])=>`<a class="card" href="${u}"><img src="${i}.jpg" alt="${n}" loading="lazy" width="480" height="480"><div class="c"><b>${n}</b><div class="row"><span>Shop this item →</span><span class="pill">${i.startsWith("cro")?"NEW · ":""}${s}</span></div></div></a>`).join('');
 const step=d=>{const c=rail.querySelector('.card');rail.scrollBy({left:d*(c?c.offsetWidth+14:260),behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
